@@ -486,6 +486,6 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-# Website (site/)
-site/dist/
-site/.astro/
+# Website (apps/site/)
+apps/site/dist/
+apps/site/.astro/
