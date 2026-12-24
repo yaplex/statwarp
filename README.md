@@ -1,16 +1,56 @@
 # statwarp
 
-A minimal ArtMoney-style value editor for Windows: find a number (gold, experience, creature
+A minimal game value editor for Windows: find a number (gold, experience, creature
 count, ammo) in a running single-player game's memory and change it. Searches for 4-byte whole
 numbers (Int32) at any byte position, so it also finds values in tightly packed older games
 such as Heroes of Might & Magic III.
+
+<img src="docs/screenshot.png" alt="StatWarp desktop app with a value found, set to 99999 and frozen" width="800">
 
 ## Requirements
 
 - Windows 10 or 11
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
 
-## How to run
+## Desktop app
+
+```powershell
+dotnet run --project src\StatWarp.UI
+```
+
+1. Start the game, pick it from the list and press **Attach**. Use **Filter** to find it by name,
+   or tick **Show programs without a window** if it isn't listed.
+2. Type the number you see in the game and press **First scan**.
+3. Change the number in the game, type the new one and press **Next scan**. Repeat until 1–3
+   matches remain.
+4. Type a **New value**, then press **Set selected** or **Set all**. Tick **Frozen** to keep a
+   value from changing.
+
+The list shows the first 1,000 matches. Frozen rows stay on top when you search for something else.
+
+If StatWarp can't open the game, close it and start it again with **Run as administrator**.
+
+### Build a single .exe
+
+```powershell
+dotnet publish src\StatWarp.UI -o publish
+```
+
+This creates `publish\StatWarp.exe` (about 62 MB). It runs without .NET installed, so you can copy
+just that file to another PC.
+
+### Windows warnings
+
+`StatWarp.exe` isn't code-signed, so Windows may warn you about a downloaded copy:
+
+- **"Windows protected your PC" (SmartScreen):** click **More info**, then **Run anyway**.
+- **Antivirus alerts:** StatWarp reads and changes another program's memory, which some antivirus
+  tools treat as suspicious.
+
+Only run a copy you downloaded from this repo's
+[Releases page](https://github.com/yaplex/statwarp/releases) or built yourself from the source.
+
+## Console app
 
 Open a terminal in the repo folder.
 
@@ -34,9 +74,10 @@ Open a terminal in the repo folder.
    **Run as administrator**.
 
 You can also open `StatWarp.sln` in Visual Studio, set **StatWarp** as the startup project and
-press F5. `dotnet run` builds automatically; to only build, run `dotnet build`.
+press F5 (or **StatWarp.UI** for the desktop app).
+`dotnet run` builds automatically; to only build, run `dotnet build`.
 
-## Finding and changing a value
+### Finding and changing a value
 
 At the `>` prompt:
 
@@ -78,7 +119,9 @@ dotnet run --project tests\TestTarget
 dotnet run --project src\StatWarp -- TestTarget
 ```
 
-Then `scan 1000`, press `-` in the game, `next 990`, `set 0 99999`.
+In the desktop app, tick **Show programs without a window** if TestTarget isn't listed.
+
+In the console app: `scan 1000`, press `-` in the game, `next 990`, `set 0 99999`.
 
 ## Limits
 
@@ -86,3 +129,7 @@ Then `scan 1000`, press `-` in the game, `next 990`, `set 0 99999`.
   systems detect memory editing and ban accounts.
 - 4-byte whole numbers only. Values stored as 1 or 2 bytes (some hero stats), as decimals
   (float/double), or encrypted won't be found.
+
+## License
+
+[MIT](LICENSE)

@@ -10,6 +10,8 @@ internal static partial class Native
     public const uint PROCESS_VM_OPERATION = 0x0008;
     public const uint PROCESS_QUERY_INFORMATION = 0x0400;
 
+    public const uint STILL_ACTIVE = 259;
+
     public const uint MEM_COMMIT = 0x1000;
 
     public const uint PAGE_READWRITE = 0x04;
@@ -38,6 +40,10 @@ internal static partial class Native
     [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static partial bool CloseHandle(nint handle);
+
+    [LibraryImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static partial bool GetExitCodeProcess(nint process, out uint exitCode);
 
     [LibraryImport("kernel32.dll", SetLastError = true)]
     public static partial nint VirtualQueryEx(nint process, nint address, out MEMORY_BASIC_INFORMATION info, nint length);
