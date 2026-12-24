@@ -1,7 +1,7 @@
 # StatWarp website
 
 The public website for StatWarp: a static site built with [Astro](https://docs.astro.build) and
-Tailwind CSS. It needs Node.js 22.12 or newer.
+Tailwind CSS. It needs Node.js 22.23.4 or newer.
 
 ```powershell
 cd site
