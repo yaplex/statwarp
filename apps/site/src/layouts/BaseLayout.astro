@@ -1,0 +1,56 @@
+---
+/** BaseLayout - Document shell for every page: head tags, skip link, header, footer. */
+import { getImage } from 'astro:assets';
+import screenshot from '@/assets/step-4-set-and-freeze.png';
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import { siteName } from '@/config/site';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  /** One or two full sentences, for search results and social cards */
+  description: string;
+  /** Keep the page out of search results */
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const fullTitle = `${title} | ${siteName}`;
+// Canonical and social image tags need absolute URLs, so they appear once siteUrl is set.
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const socialImage = Astro.site && new URL((await getImage({ src: screenshot, width: 1200, format: 'png' })).src, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#30267f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {!noindex && canonical && <link rel="canonical" href={canonical} />}
+    {!noindex && canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">
+      Skip to main content
+    </a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

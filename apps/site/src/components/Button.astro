@@ -1,0 +1,19 @@
+---
+/** Button - A link that looks like a button. `gold` is the main action, `outline` is for the indigo bands. */
+interface Props {
+  href: string;
+  variant?: 'gold' | 'outline';
+}
+
+const { href, variant = 'gold' } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3 text-center font-display text-lg font-semibold transition-colors',
+    variant === 'gold' ? 'bg-gold text-ink hover:bg-gold-soft' : 'border border-white/40 text-white hover:bg-white/10',
+  ]}
+>
+  <slot />
+</a>

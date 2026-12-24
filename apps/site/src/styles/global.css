@@ -1,0 +1,100 @@
+@import '@fontsource-variable/oxanium';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+@import 'tailwindcss';
+
+/* Colors come from the app icon: indigo tile, white bars, gold arrow. */
+@theme {
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-display: 'Oxanium Variable', system-ui, sans-serif;
+
+  --color-indigo: #4a35b8; /* links, buttons on white */
+  --color-indigo-deep: #30267f; /* full-width bands */
+  --color-indigo-night: #1f1857; /* footer, panels on a band */
+  --color-gold: #ffc42e; /* the main button and the value being changed */
+  --color-gold-soft: #ffd978;
+  --color-ink: #1b1735;
+  --color-body: #45405f;
+  --color-line: #dcd8ec;
+  --color-tint: #f3f1fb;
+  --color-on-indigo: #dcd6fa; /* body text on a band */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-body;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold text-balance text-ink;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-indigo);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* Running text on the content pages */
+  .text {
+    @apply max-w-[68ch];
+
+    p,
+    ul,
+    ol {
+      @apply mt-4;
+    }
+
+    ul {
+      @apply list-disc space-y-2 pl-6;
+    }
+
+    ol {
+      @apply list-decimal space-y-2 pl-6;
+    }
+
+    h2 {
+      @apply mt-14 scroll-mt-6 text-3xl first:mt-0;
+    }
+
+    a {
+      @apply text-indigo underline underline-offset-4 hover:text-indigo-deep hover:decoration-2;
+    }
+
+    strong {
+      @apply font-semibold text-ink;
+    }
+
+    code {
+      @apply rounded bg-tint px-1.5 py-0.5 text-[0.9em] text-ink;
+    }
+
+    pre {
+      @apply mt-4 overflow-x-auto rounded-lg bg-indigo-night p-4 text-sm leading-relaxed;
+    }
+
+    pre code {
+      @apply bg-transparent p-0 text-on-indigo;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

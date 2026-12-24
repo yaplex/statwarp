@@ -1,0 +1,12 @@
+---
+/** Built as dist/404.html, which staticwebapp.config.json serves for unknown addresses. */
+import Button from '@/components/Button.astro';
+import PageHero from '@/components/PageHero.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="This page does not exist or has moved." noindex>
+  <PageHero title="Page not found" lead="This page does not exist or has moved.">
+    <div class="mt-8"><Button href="/">Go to the home page</Button></div>
+  </PageHero>
+</BaseLayout>

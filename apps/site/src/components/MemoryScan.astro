@@ -1,0 +1,54 @@
+---
+/**
+ * MemoryScan - Three views of the same block of memory: first scan, next scan, new value.
+ * An illustration with made-up numbers. The grids are hidden from screen readers; the text says the same.
+ */
+const before = [
+  54355, 12, 800, 54355, 0, 3071, 54355, 64, 255, 54355, 19, 7, 1024, 330, 54355, 2, 48, 9001, 5, 610,
+];
+const goldCell = 9;
+const withGold = (value: number) => before.map((v, i) => (i === goldCell ? value : v));
+
+const steps = [
+  {
+    title: 'Scan for 54355',
+    text: 'Your game shows 54355 gold. Several places in memory hold that number, and only one of them is your gold.',
+    cells: before,
+    found: 54355,
+    result: '5 matches',
+  },
+  {
+    title: 'Spend some, scan again',
+    text: 'Buy something so the game shows 52855, then scan for that. Places that did not change with your gold drop out.',
+    cells: withGold(52855),
+    found: 52855,
+    result: '1 match',
+  },
+  {
+    title: 'Write a new number',
+    text: 'One match is left, so that is your gold. Set it to 99999, or freeze it so the game cannot lower it.',
+    cells: withGold(99999),
+    found: 99999,
+    result: 'Set to 99999',
+  },
+];
+---
+
+<ol class="grid gap-10 md:grid-cols-3 md:gap-8">
+  {
+    steps.map(({ title, text, cells, found, result }) => (
+      <li class="flex flex-col">
+        <div aria-hidden="true" class="rounded-lg bg-indigo-night p-3">
+          <div class="grid grid-cols-4 gap-1 text-center font-display text-sm tabular-nums">
+            {cells.map((v) => (
+              <span class:list={['rounded py-1.5', v === found ? 'bg-gold font-semibold text-ink' : 'text-[#9a90d0]']}>{v}</span>
+            ))}
+          </div>
+          <p class="mt-3 border-t border-white/15 pt-2 text-center text-gold">{result}</p>
+        </div>
+        <h3 class="mt-5 text-xl">{title}</h3>
+        <p class="mt-2">{text}</p>
+      </li>
+    ))
+  }
+</ol>
