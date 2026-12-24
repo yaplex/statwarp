@@ -1,0 +1,54 @@
+---
+import Button from '@/components/Button.astro';
+import PageHero from '@/components/PageHero.astro';
+import { downloadUrl, releasesUrl, repoUrl } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Download"
+  description="Download the latest StatWarp.exe for 64-bit Windows 10 or 11. It is one file with nothing to install, and you do not need .NET."
+>
+  <PageHero title="Download StatWarp" lead="One file, about 62 MB. Download it and run it; there is nothing to install.">
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <Button href={downloadUrl}>Download StatWarp.exe</Button>
+      <Button href={releasesUrl} variant="outline">Release notes and older versions</Button>
+    </div>
+  </PageHero>
+
+  <div class="wrap py-14 lg:py-20">
+    <div class="text">
+      <h2>What you need</h2>
+      <ul>
+        <li>64-bit Windows 10 or 11.</li>
+        <li>An offline, single-player game.</li>
+      </ul>
+      <p>You do not need to install .NET. It is included in the file.</p>
+
+      <h2 id="windows-warnings">Windows may warn you</h2>
+      <p><code>StatWarp.exe</code> is not code-signed, so Windows may show a warning for a downloaded copy.</p>
+      <ul>
+        <li>
+          <strong>"Windows protected your PC":</strong> select <strong>More info</strong>, then <strong>Run anyway</strong>.
+        </li>
+        <li>
+          <strong>Antivirus alerts:</strong> StatWarp reads and changes another program's memory, which some antivirus tools
+          treat as suspicious.
+        </li>
+      </ul>
+      <p>
+        Only run a copy that you downloaded from the <a href={releasesUrl}>Releases page</a> or built yourself from the source.
+      </p>
+
+      <h2>Build it yourself</h2>
+      <p>
+        Install the <a href="https://dotnet.microsoft.com/download">.NET 10 SDK</a>, get the
+        <a href={repoUrl}>source code</a>, and run this in the repo folder:
+      </p>
+      <pre tabindex="0"><code>dotnet publish src\StatWarp.UI -o publish</code></pre>
+      <p>This creates <code>publish\StatWarp.exe</code>, which runs without .NET installed.</p>
+
+      <p class="mt-10!">Ready to try it? See <a href="/how-to-use/">how to use StatWarp</a>.</p>
+    </div>
+  </div>
+</BaseLayout>

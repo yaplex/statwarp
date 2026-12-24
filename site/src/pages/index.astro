@@ -1,0 +1,81 @@
+---
+import screenshot from '@/assets/step-4-set-and-freeze.png';
+import Button from '@/components/Button.astro';
+import MemoryScan from '@/components/MemoryScan.astro';
+import Screenshot from '@/components/Screenshot.astro';
+import { downloadUrl, repoUrl } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const works = [
+  'Offline and single-player games on 64-bit Windows 10 or 11',
+  'Whole numbers such as gold, experience, ammo and creature counts',
+  'Older games that pack their data tightly, such as Heroes of Might & Magic III',
+];
+const doesNot = [
+  'Online games: the values are on the server, and anti-cheat systems ban accounts',
+  'Decimal numbers, and numbers the game stores in 1 or 2 bytes',
+  'Values the game encrypts',
+];
+---
+
+<BaseLayout
+  title="Game value editor for Windows"
+  description="StatWarp is a free Windows app that finds a number, such as gold or ammo, in a running single-player game and lets you change or freeze it."
+>
+  <section class="on-dark overflow-hidden bg-indigo-deep">
+    <div class="wrap grid items-center gap-12 pt-10 pb-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pt-16 lg:pb-24">
+      <div>
+        <h1 class="text-4xl leading-[1.08] text-white sm:text-5xl">Change the numbers in your <span class="whitespace-nowrap">single-player</span> games</h1>
+        <p class="mt-5 max-w-[48ch] text-lg text-on-indigo">
+          StatWarp finds a number, such as gold, experience or ammo, in a running game and lets you change it or freeze it.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button href={downloadUrl}>Download for Windows</Button>
+          <Button href="/how-to-use/" variant="outline">See how it works</Button>
+        </div>
+        <p class="mt-5 text-base text-on-indigo">
+          Free, about 62 MB, nothing to install.
+          <a href="/download/" class="text-white underline underline-offset-4">Requirements and Windows warnings</a>
+        </p>
+      </div>
+      <Screenshot
+        src={screenshot}
+        alt="StatWarp attached to a game, with one matching address set to 99999 and its Frozen box ticked"
+        eager
+      />
+    </div>
+  </section>
+
+  <section class="wrap py-16 lg:py-24">
+    <h2 class="text-3xl sm:text-4xl">How it finds your gold</h2>
+    <p class="mt-4 mb-10 max-w-[60ch]">
+      A running game keeps its numbers in memory. StatWarp searches for the one you see on screen, and each scan narrows the list.
+    </p>
+    <MemoryScan />
+  </section>
+
+  <section class="bg-tint">
+    <div class="wrap py-16 lg:py-24">
+      <h2 class="text-3xl sm:text-4xl">Will it work with your game?</h2>
+      <div class="mt-10 grid gap-10 md:grid-cols-2">
+        <div>
+          <h3 class="text-xl">Works with</h3>
+          <ul class="mt-3 divide-y divide-line border-y border-line">
+            {works.map((item) => <li class="py-3">{item}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xl">Does not work with</h3>
+          <ul class="mt-3 divide-y divide-line border-y border-line">
+            {doesNot.map((item) => <li class="py-3">{item}</li>)}
+          </ul>
+        </div>
+      </div>
+      <p class="mt-8 max-w-[68ch]">
+        StatWarp is open source, so you can
+        <a href={repoUrl} class="text-indigo underline underline-offset-4 hover:text-indigo-deep">read the code</a>
+        or build it yourself.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

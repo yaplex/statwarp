@@ -1,0 +1,17 @@
+---
+/** PageHero - Indigo band with the page title, for every page except the home page. */
+interface Props {
+  title: string;
+  lead: string;
+}
+
+const { title, lead } = Astro.props;
+---
+
+<section class="on-dark bg-indigo-deep">
+  <div class="wrap pt-10 pb-14 sm:pt-14 sm:pb-18">
+    <h1 class="text-4xl leading-tight text-white sm:text-5xl">{title}</h1>
+    <p class="mt-4 max-w-[60ch] text-lg text-on-indigo">{lead}</p>
+    <slot />
+  </div>
+</section>

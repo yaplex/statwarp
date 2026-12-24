@@ -1,0 +1,35 @@
+---
+import PageHero from '@/components/PageHero.astro';
+import { repoUrl } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Disclaimer"
+  description="StatWarp is for offline, single-player games only. It is not affiliated with any game publisher and comes without a warranty."
+>
+  <PageHero title="Disclaimer" lead="StatWarp is for offline, single-player games only." />
+
+  <div class="wrap py-14 lg:py-20">
+    <div class="text">
+      <h2>Do not use it in online games</h2>
+      <p>
+        Online games keep their values on a server, so changing them on your PC does not work. Anti-cheat systems detect memory
+        editing and can ban your account. Close StatWarp before you start an online game.
+      </p>
+
+      <h2>Not affiliated with any game publisher</h2>
+      <p>
+        StatWarp is an independent project. It is not affiliated with, endorsed by or sponsored by any game publisher or developer.
+        Game names on this site belong to their owners and are used only as examples. Check the terms of your game before you
+        change it.
+      </p>
+
+      <h2>Use it at your own risk</h2>
+      <p>
+        Changing a running game's memory can crash it or damage a saved game. Keep a copy of your saves. StatWarp comes without a
+        warranty of any kind, as the <a href={`${repoUrl}/blob/main/LICENSE`}>MIT license</a> says.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

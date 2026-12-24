@@ -1,0 +1,109 @@
+---
+import step1 from '@/assets/step-1-attach.png';
+import step2 from '@/assets/step-2-first-scan.png';
+import step3 from '@/assets/step-3-next-scan.png';
+import step4 from '@/assets/step-4-set-and-freeze.png';
+import PageHero from '@/components/PageHero.astro';
+import Screenshot from '@/components/Screenshot.astro';
+import { repoUrl } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const steps = [
+  {
+    title: 'Attach to the game',
+    text: [
+      'Start the game first, then StatWarp. Pick the game from the list and press Attach.',
+      'If you cannot see it, type part of its name in Filter, press Refresh, or tick "Show programs without a window".',
+    ],
+    image: step1,
+    alt: 'The practice game selected in the program list, with StatWarp attached and no scan yet',
+  },
+  {
+    title: 'Scan for the number you see',
+    text: [
+      'Type the number the game shows, without separators, and press First scan. Here the practice game shows 1000 and StatWarp finds 20 places that hold it.',
+      'An unusual number such as 54355 often gives one match right away. A common one such as 25 gives many.',
+    ],
+    image: step2,
+    alt: 'A first scan for 1000, with 20 matching addresses in the list',
+  },
+  {
+    title: 'Change it in the game and scan again',
+    text: [
+      'Spend gold, gain experience or fire a shot. Type the new number and press Next scan. Only places that now hold the new number stay in the list.',
+      'Repeat until 1 to 3 matches remain. Here, one more scan for 990 is enough.',
+    ],
+    image: step3,
+    alt: 'A next scan for 990, with one matching address left',
+  },
+  {
+    title: 'Set it or freeze it',
+    text: [
+      'Select the match, type a New value and press Set selected. Set all changes every match at once.',
+      'Tick Frozen to keep the value from changing. The game may show the new number only after its screen redraws.',
+    ],
+    image: step4,
+    alt: 'The match set to 99999 with its Frozen box ticked',
+  },
+];
+---
+
+<BaseLayout
+  title="How to use"
+  description="Find and change a value in a single-player game with StatWarp in four steps: attach to the game, scan, scan again, then set or freeze the number."
+>
+  <PageHero
+    title="How to use StatWarp"
+    lead="Four steps, shown here with the small practice game from the StatWarp source code. A real game works the same way."
+  />
+
+  <ol class="wrap space-y-16 py-14 lg:space-y-24 lg:py-20">
+    {
+      steps.map(({ title, text, image, alt }, i) => (
+        <li class="grid items-center gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-12">
+          <div>
+            <h2 class="text-2xl sm:text-3xl">
+              {i + 1}. {title}
+            </h2>
+            {text.map((p) => (
+              <p class="mt-4">{p}</p>
+            ))}
+          </div>
+          <Screenshot src={image} alt={alt} eager={i === 0} />
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="bg-tint">
+    <div class="wrap py-14 lg:py-20">
+      <div class="text">
+        <h2>Tips</h2>
+        <ul>
+          <li>Scan again each time you start the game. The addresses change when it restarts.</li>
+          <li>The list shows the first 1,000 matches. Keep using Next scan to narrow it down.</li>
+          <li>Frozen rows stay at the top when you search for something else, so you can freeze gold and then look for experience.</li>
+          <li>
+            For creature counts, change the count without moving the stack to another slot, for example by splitting one creature
+            off. Do not scan during combat, because the game may use a temporary copy there.
+          </li>
+        </ul>
+        <p>If something does not work, see the <a href="/faq/">FAQ</a>.</p>
+
+        <h2>Prefer a terminal?</h2>
+        <p>
+          The source code also has a console app with the same steps. It is not in the download and needs the .NET 10 SDK.
+        </p>
+        <pre tabindex="0"><code>{`> scan 54355         # search for the number you see
+> next 52855         # keep places that now hold the new number
+> set 0 99999        # write 99999 to result 0
+> freeze 0 99999     # keep rewriting it
+> quit`}</code></pre>
+        <p>
+          The <a href={`${repoUrl}#console-app`}>README</a> explains how to start it, and how to
+          <a href={`${repoUrl}#practise-on-the-fake-game`}>run the practice game</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
