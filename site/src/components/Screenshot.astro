@@ -1,0 +1,23 @@
+---
+/** Screenshot - A StatWarp window capture in a thin frame. */
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** First-screen image: load it right away */
+  eager?: boolean;
+}
+
+const { src, alt, eager = false } = Astro.props;
+---
+
+<Image
+  src={src}
+  alt={alt}
+  widths={[480, 800, 1200, 1600]}
+  sizes="(min-width: 1024px) 640px, 92vw"
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  class="h-auto w-full rounded-lg border border-line shadow-[0_18px_40px_rgb(27_23_53/0.22)]"
+/>

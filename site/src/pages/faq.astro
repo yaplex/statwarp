@@ -1,0 +1,78 @@
+---
+import PageHero from '@/components/PageHero.astro';
+import { repoUrl } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="FAQ and troubleshooting"
+  description="Fixes for common StatWarp problems: no matches after a scan, a game that cannot be opened, values that move after a restart, and Windows warnings."
+>
+  <PageHero title="FAQ and troubleshooting" lead="What to do when a scan finds nothing, a game will not open, or a value moves." />
+
+  <div class="wrap py-14 lg:py-20">
+    <div class="text">
+      <h2 id="no-matches">Next scan shows no matches</h2>
+      <p>Type the number the game shows now and press <strong>First scan</strong> to start over. Common causes:</p>
+      <ul>
+        <li>The value changed again before you scanned.</li>
+        <li>The number on screen is not the stored one. For example, a hero stat may include bonuses from artifacts.</li>
+        <li>The value moved in memory, for example because you moved a stack of creatures to another slot.</li>
+      </ul>
+
+      <h2 id="first-scan-empty">First scan never finds the value</h2>
+      <p>
+        StatWarp finds whole numbers stored in 4 bytes. It cannot find decimals, numbers stored in 1 or 2 bytes, or values the
+        game encrypts.
+      </p>
+
+      <h2 id="cannot-open">StatWarp could not open the game</h2>
+      <p>
+        The game is probably running as administrator. Close StatWarp, right-click it and choose
+        <strong>Run as administrator</strong>. If the game has closed, start it again and press <strong>Refresh</strong>.
+      </p>
+
+      <h2 id="not-listed">My game is not in the list</h2>
+      <p>
+        Press <strong>Refresh</strong> if you started the game after StatWarp. If it is still missing, tick
+        <strong>Show programs without a window</strong> and use <strong>Filter</strong> to find it by name.
+      </p>
+
+      <h2 id="values-move">Why do values move after a restart?</h2>
+      <p>
+        A game gets new memory from Windows each time it starts, so your gold is at a different address. Addresses from the last
+        session are no use; scan again each time.
+      </p>
+
+      <h2 id="many-matches">There are too many matches</h2>
+      <p>
+        Common numbers such as 25 or 1000 appear in many places. Change the value in the game and use <strong>Next scan</strong>
+        a few more times. <strong>Set all</strong> stays off until the matches fit in the list (1,000 or fewer).
+      </p>
+
+      <h2 id="value-not-changed">I set a value but the game still shows the old one</h2>
+      <p>
+        The game may show the new number only after its screen redraws, so open another screen and come back. If it changes back,
+        the match was probably a copy used for display. Try the other matches.
+      </p>
+
+      <h2 id="online">Can I use it in online games?</h2>
+      <p>
+        No. Online games keep the real values on the server, and anti-cheat systems detect memory editing and ban accounts. See
+        the <a href="/disclaimer/">disclaimer</a>.
+      </p>
+
+      <h2 id="warnings">Why does Windows warn me about StatWarp?</h2>
+      <p>
+        The file is not code-signed, and some antivirus tools flag programs that change another program's memory. See
+        <a href="/download/#windows-warnings">Windows warnings</a>.
+      </p>
+
+      <h2 id="report">My problem is not here</h2>
+      <p>
+        <a href={`${repoUrl}/issues`}>Open an issue on GitHub</a>. Say which game it is, what you scanned for and what StatWarp
+        showed.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+/** Header - Logo and main links on the indigo band. The links wrap under the logo on phones. */
+import { Image } from 'astro:assets';
+import icon from '@/assets/icon.png';
+import { navigation, siteName } from '@/config/site';
+---
+
+<header class="on-dark bg-indigo-deep text-white">
+  <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4">
+    <a href="/" class="flex items-center gap-3 font-display text-xl font-semibold">
+      <Image src={icon} alt="" width={36} height={36} loading="eager" class="rounded-lg ring-1 ring-white/25" />
+      {siteName}
+    </a>
+    <nav aria-label="Main">
+      <ul class="flex flex-wrap gap-x-5 sm:gap-x-7">
+        {
+          navigation.map(({ label, href }) => (
+            <li>
+              <a
+                href={href}
+                aria-current={Astro.url.pathname === href ? 'page' : undefined}
+                class="inline-block py-2 text-on-indigo decoration-gold decoration-2 underline-offset-8 hover:text-white hover:underline aria-[current=page]:text-white aria-[current=page]:underline"
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,33 @@
+---
+/** Footer - Single-player reminder and links, on every page. */
+import { navigation, releasesUrl, repoUrl } from '@/config/site';
+
+const links = [
+  ...navigation,
+  { label: 'Source code', href: repoUrl },
+  { label: 'All releases', href: releasesUrl },
+  { label: 'Report a problem', href: `${repoUrl}/issues` },
+];
+---
+
+<footer class="on-dark bg-indigo-night text-on-indigo">
+  <div class="wrap grid gap-8 py-12 md:grid-cols-2">
+    <p class="max-w-[46ch]">
+      For offline, single-player games only. StatWarp is not affiliated with any game publisher. Free and open source under
+      the <a href={`${repoUrl}/blob/main/LICENSE`} class="underline underline-offset-4 hover:text-white">MIT license</a>.
+    </p>
+    <nav aria-label="Footer">
+      <ul class="flex flex-wrap gap-x-6 gap-y-1 md:justify-end">
+        {
+          links.map(({ label, href }) => (
+            <li>
+              <a href={href} class="inline-block py-1 underline-offset-4 hover:text-white hover:underline">
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</footer>
