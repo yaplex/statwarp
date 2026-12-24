@@ -36,12 +36,12 @@ If StatWarp can't open the game, close it and start it again with **Run as admin
 dotnet publish src\StatWarp.UI -o publish
 ```
 
-This creates `publish\StatWarpUI.exe` (about 62 MB). It runs without .NET installed, so you can copy
+This creates `publish\StatWarp.exe` (about 62 MB). It runs without .NET installed, so you can copy
 just that file to another PC.
 
 ### Windows warnings
 
-`StatWarpUI.exe` isn't code-signed, so Windows may warn you about a downloaded copy:
+`StatWarp.exe` isn't code-signed, so Windows may warn you about a downloaded copy:
 
 - **"Windows protected your PC" (SmartScreen):** click **More info**, then **Run anyway**.
 - **Antivirus alerts:** StatWarp reads and changes another program's memory, which some antivirus
