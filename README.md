@@ -5,6 +5,8 @@ count, ammo) in a running single-player game's memory and change it. Searches fo
 numbers (Int32) at any byte position, so it also finds values in tightly packed older games
 such as Heroes of Might & Magic III.
 
+<img src="docs/screenshot.png" alt="StatWarp desktop app with a value found, set to 99999 and frozen" width="800">
+
 ## Requirements
 
 - Windows 10 or 11
