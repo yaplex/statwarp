@@ -6,7 +6,7 @@ namespace StatWarp;
 
 /// <summary>
 /// Finds Int32 values in another process's memory and narrows the matches down
-/// over repeated scans, the way ArtMoney's "search / filter" works.
+/// over repeated scans.
 /// </summary>
 public sealed class MemoryScanner : IDisposable
 {

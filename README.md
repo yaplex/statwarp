@@ -1,6 +1,6 @@
 # statwarp
 
-A minimal ArtMoney-style value editor for Windows: find a number (gold, experience, creature
+A minimal game value editor for Windows: find a number (gold, experience, creature
 count, ammo) in a running single-player game's memory and change it. Searches for 4-byte whole
 numbers (Int32) at any byte position, so it also finds values in tightly packed older games
 such as Heroes of Might & Magic III.
@@ -118,3 +118,7 @@ In the console app: `scan 1000`, press `-` in the game, `next 990`, `set 0 99999
   systems detect memory editing and ban accounts.
 - 4-byte whole numbers only. Values stored as 1 or 2 bytes (some hero stats), as decimals
   (float/double), or encrypted won't be found.
+
+## License
+
+[MIT](LICENSE)
