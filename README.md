@@ -7,16 +7,15 @@ such as Heroes of Might & Magic III.
 
 <img src="docs/screenshot.png" alt="StatWarp desktop app with a value found, set to 99999 and frozen" width="800">
 
-## Requirements
+## Download
 
-- Windows 10 or 11
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+**[Download StatWarp.exe](https://github.com/yaplex/statwarp/releases/latest/download/StatWarp.exe)**
+and run it. There is nothing to install. It needs 64-bit Windows 10 or 11.
+
+Windows may show a warning the first time; see [Windows warnings](#windows-warnings).
+Older versions are on the [Releases page](https://github.com/yaplex/statwarp/releases).
 
 ## Desktop app
-
-```powershell
-dotnet run --project src\StatWarp.UI
-```
 
 1. Start the game, pick it from the list and press **Attach**. Use **Filter** to find it by name,
    or tick **Show programs without a window** if it isn't listed.
@@ -30,15 +29,6 @@ The list shows the first 1,000 matches. Frozen rows stay on top when you search 
 
 If StatWarp can't open the game, close it and start it again with **Run as administrator**.
 
-### Build a single .exe
-
-```powershell
-dotnet publish src\StatWarp.UI -o publish
-```
-
-This creates `publish\StatWarp.exe` (about 62 MB). It runs without .NET installed, so you can copy
-just that file to another PC.
-
 ### Windows warnings
 
 `StatWarp.exe` isn't code-signed, so Windows may warn you about a downloaded copy:
@@ -50,9 +40,27 @@ just that file to another PC.
 Only run a copy you downloaded from this repo's
 [Releases page](https://github.com/yaplex/statwarp/releases) or built yourself from the source.
 
+## Build from source
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). Run the desktop app from the repo
+folder:
+
+```powershell
+dotnet run --project src\StatWarp.UI
+```
+
+Or build the single `.exe`:
+
+```powershell
+dotnet publish src\StatWarp.UI -o publish
+```
+
+This creates `publish\StatWarp.exe` (about 62 MB), which runs without .NET installed.
+
 ## Console app
 
-Open a terminal in the repo folder.
+The console app isn't in the download, so it needs the .NET 10 SDK too. Open a terminal in the repo
+folder.
 
 1. Start the game first.
 2. Start StatWarp:
