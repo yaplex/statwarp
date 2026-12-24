@@ -1,0 +1,26 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: StatWarp version
+      placeholder: e.g. v0.1.0
+  - type: input
+    id: game
+    attributes:
+      label: Game (single-player / offline only)
+      placeholder: e.g. Heroes of Might & Magic III
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: e.g. Windows 11 23H2
