@@ -37,7 +37,18 @@ dotnet publish src\StatWarp.UI -o publish
 ```
 
 This creates `publish\StatWarpUI.exe` (about 62 MB). It runs without .NET installed, so you can copy
-just that file to another PC. It isn't signed, so Windows SmartScreen may warn about a downloaded copy.
+just that file to another PC.
+
+### Windows warnings
+
+`StatWarpUI.exe` isn't code-signed, so Windows may warn you about a downloaded copy:
+
+- **"Windows protected your PC" (SmartScreen):** click **More info**, then **Run anyway**.
+- **Antivirus alerts:** StatWarp reads and changes another program's memory, which some antivirus
+  tools treat as suspicious.
+
+Only run a copy you downloaded from this repo's
+[Releases page](https://github.com/yaplex/statwarp/releases) or built yourself from the source.
 
 ## Console app
 
