@@ -1,8 +1,5 @@
-/**
- * Public address of the site, e.g. 'https://example.com' (no trailing slash).
- * Set it once the hosting address is known: it turns on canonical URLs, social cards and the sitemap.
- */
-export const siteUrl: string | undefined = undefined;
+/** Public address of the site (no trailing slash), used for canonical URLs, social cards and the sitemap. */
+export const siteUrl: string | undefined = 'https://statwarp.com';
 
 export const siteName = 'StatWarp';
 export const repoUrl = 'https://github.com/yaplex/statwarp';
