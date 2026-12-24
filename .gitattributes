@@ -1,2 +1,2 @@
 # The website is not part of the app: keep it out of the GitHub language stats
-site/** linguist-documentation
+apps/site/** linguist-documentation

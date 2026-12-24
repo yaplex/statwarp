@@ -1,13 +1,19 @@
-name: Azure Static Web Apps CI/CD
+name: Site - Build and deploy StatWarp website to Azure Static Web Apps
 
 on:
   push:
     branches:
       - main
+    paths:
+      - 'apps/site/**'
+      - '.github/workflows/azure-static-web-apps-nice-mud-05585e20f.yml'
   pull_request:
     types: [opened, synchronize, reopened, closed]
     branches:
       - main
+    paths:
+      - 'apps/site/**'
+      - '.github/workflows/azure-static-web-apps-nice-mud-05585e20f.yml'
 
 jobs:
   build_and_deploy_job:
@@ -17,8 +23,9 @@ jobs:
     permissions:
        id-token: write
        contents: read
+       pull-requests: write # to comment the preview URL on the PR
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           submodules: true
           lfs: false
@@ -46,13 +53,50 @@ jobs:
           github_id_token: ${{ steps.idtoken.outputs.result }}
           ###### End of Repository/Build Configurations ######
 
+      - name: Comment preview URL on the PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v9
+        env:
+          PREVIEW_URL: ${{ steps.builddeploy.outputs.static_web_app_url }}
+        with:
+          script: |
+            // One comment per PR, updated on every push instead of piling up
+            const marker = '<!-- swa-preview-url -->';
+            const body = [
+              marker,
+              `**Site preview:** ${process.env.PREVIEW_URL}`,
+              '',
+              `Deployed from ${context.payload.pull_request.head.sha.slice(0, 7)}`,
+            ].join('\n');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find(c => c.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
     runs-on: ubuntu-latest
     name: Close Pull Request Job
+    permissions:
+      id-token: write
     steps:
+      - name: Get Id Token
+        uses: actions/github-script@v9
+        id: idtoken
+        with:
+          script: return await core.getIDToken()
+          result-encoding: string
+
       - name: Close Pull Request
         id: closepullrequest
         uses: Azure/static-web-apps-deploy@v1
         with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_NICE_MUD_05585E20F }}
           action: "close"
+          app_location: "./apps/site"
+          github_id_token: ${{ steps.idtoken.outputs.result }}

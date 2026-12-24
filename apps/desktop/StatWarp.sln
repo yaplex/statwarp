@@ -3,17 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StatWarp", "StatWarp\StatWarp.csproj", "{F066BE10-E509-4D8A-BB79-7771F2E26074}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StatWarp", "src\StatWarp\StatWarp.csproj", "{F066BE10-E509-4D8A-BB79-7771F2E26074}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestTarget", "TestTarget\TestTarget.csproj", "{D34D8290-4E9F-45B5-BC90-0068AB69E0AF}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StatWarp.UI", "StatWarp.UI\StatWarp.UI.csproj", "{BAAC9713-6FF3-4766-A0F4-AD69E50D03AD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestTarget", "tests\TestTarget\TestTarget.csproj", "{D34D8290-4E9F-45B5-BC90-0068AB69E0AF}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StatWarp.UI", "src\StatWarp.UI\StatWarp.UI.csproj", "{BAAC9713-6FF3-4766-A0F4-AD69E50D03AD}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StatWarp.Core", "src\StatWarp.Core\StatWarp.Core.csproj", "{4C8CE0C6-6295-48EA-80A2-666B4C9AF8C1}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StatWarp.Core", "StatWarp.Core\StatWarp.Core.csproj", "{4C8CE0C6-6295-48EA-80A2-666B4C9AF8C1}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -76,11 +72,5 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
-	EndGlobalSection
-	GlobalSection(NestedProjects) = preSolution
-		{F066BE10-E509-4D8A-BB79-7771F2E26074} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
-		{D34D8290-4E9F-45B5-BC90-0068AB69E0AF} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
-		{BAAC9713-6FF3-4766-A0F4-AD69E50D03AD} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
-		{4C8CE0C6-6295-48EA-80A2-666B4C9AF8C1} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal

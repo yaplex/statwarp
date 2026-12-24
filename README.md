@@ -40,19 +40,25 @@ If StatWarp can't open the game, close it and start it again with **Run as admin
 Only run a copy you downloaded from this repo's
 [Releases page](https://github.com/yaplex/statwarp/releases) or built yourself from the source.
 
+## Repo layout
+
+- `apps/desktop/`: the .NET solution with the desktop app, the console app, their shared library and a
+  fake game to practise on.
+- `apps/site/`: the public website ([Astro](https://astro.build)); see its [README](apps/site/README.md).
+
 ## Build from source
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). Run the desktop app from the repo
 folder:
 
 ```powershell
-dotnet run --project src\StatWarp.UI
+dotnet run --project apps\desktop\StatWarp.UI
 ```
 
 Or build the single `.exe`:
 
 ```powershell
-dotnet publish src\StatWarp.UI -o publish
+dotnet publish apps\desktop\StatWarp.UI -o publish
 ```
 
 This creates `publish\StatWarp.exe` (about 62 MB), which runs without .NET installed.
@@ -66,7 +72,7 @@ folder.
 2. Start StatWarp:
 
    ```powershell
-   dotnet run --project src\StatWarp
+   dotnet run --project apps\desktop\StatWarp
    ```
 
    It lists the programs that have a window open. Type the number of the game and press Enter.
@@ -74,16 +80,17 @@ folder.
    Or name the game's process (with or without `.exe`, spaces are fine) or its PID:
 
    ```powershell
-   dotnet run --project src\StatWarp -- "HOMM3 2.0.exe"
-   dotnet run --project src\StatWarp -- 15656
+   dotnet run --project apps\desktop\StatWarp -- "HOMM3 2.0.exe"
+   dotnet run --project apps\desktop\StatWarp -- 15656
    ```
 
 3. If it says it can't open the process, run the same command from a terminal opened with
    **Run as administrator**.
 
-You can also open `StatWarp.sln` in Visual Studio, set **StatWarp** as the startup project and
+You can also open `apps\desktop\StatWarp.sln` in Visual Studio, set **StatWarp** as the startup project and
 press F5 (or **StatWarp.UI** for the desktop app).
-`dotnet run` builds automatically; to only build, run `dotnet build`.
+`dotnet run` builds automatically; to only build, run
+`dotnet build apps\desktop`.
 
 ### Finding and changing a value
 
@@ -117,14 +124,14 @@ a value. The game may only show the new value after the screen redraws.
 
 ## Practise on the fake game
 
-`tests/TestTarget` is a tiny console "game" with money = 1000. Open two terminals:
+`apps/desktop/TestTarget` is a tiny console "game" with money = 1000. Open two terminals:
 
 ```powershell
 # Terminal 1: the fake game (+ earns 10, - spends 10, q quits)
-dotnet run --project tests\TestTarget
+dotnet run --project apps\desktop\TestTarget
 
 # Terminal 2: StatWarp attached to it
-dotnet run --project src\StatWarp -- TestTarget
+dotnet run --project apps\desktop\StatWarp -- TestTarget
 ```
 
 In the desktop app, tick **Show programs without a window** if TestTarget isn't listed.
